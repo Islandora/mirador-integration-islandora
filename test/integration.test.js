@@ -148,6 +148,19 @@ async function runTest() {
             return !!hasWindow;
         });
 
+        // Check the bundled plugins rendered their controls
+        const imageCropperButton = await page
+            .getByRole('button', { name: 'Activate selection of an image region' })
+            .count() > 0;
+
+        let shareMenuItem = false;
+        const windowOptions = page.getByRole('button', { name: 'Window options' });
+        if (await windowOptions.count() > 0) {
+            await windowOptions.first().click();
+            shareMenuItem = await page.getByRole('menuitem', { name: 'Share' }).count() > 0;
+            await page.keyboard.press('Escape');
+        }
+
         // Display results
         console.log('\n=== Test Results ===');
         console.log('Mirador defined on window:', miradorDefined ? '✓' : '✗');
@@ -155,6 +168,8 @@ async function runTest() {
         console.log('Mirador loaded successfully:', miradorLoaded ? '✓' : '✗');
         console.log('Mirador container populated:', miradorContainerHasContent ? '✓' : '✗');
         console.log('IIIF manifest loaded in viewer:', manifestLoaded ? '✓' : '✗');
+        console.log('Image cropper button rendered:', imageCropperButton ? '✓' : '✗');
+        console.log('Share menu item rendered:', shareMenuItem ? '✓' : '✗');
 
         if (pageErrors.length > 0) {
             console.log('\n⚠️  Page Errors:');
@@ -173,7 +188,7 @@ async function runTest() {
 
         // Determine test success
         const hasErrors = pageErrors.length > 0 || capturedErrors.length > 0;
-        const testPassed = miradorDefined && miradorLoaded && miradorContainerHasContent && manifestLoaded && !hasErrors;
+        const testPassed = miradorDefined && miradorLoaded && miradorContainerHasContent && manifestLoaded && imageCropperButton && shareMenuItem && !hasErrors;
 
         if (testPassed) {
             console.log('\n✅ All tests passed! Mirador loaded successfully.');
