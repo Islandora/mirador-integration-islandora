@@ -58,8 +58,7 @@ The build exposes `window.miradorPlugins` for the Drupal module to pass as the s
 - `mirador-image-tools`
 - `mirador-dl-plugin`
 - `mirador-textoverlay`
-- `mirador-imagecropper`: select a region of a page (single or book view) and copy or share its IIIF Image API URL
-- `mirador-share-plugin`: adds "Share" to the window options menu (share link, embed code, IIIF drag-and-drop)
+- `mirador-imagecropper`: select a region of a page (single or book view) and copy or share its IIIF Image API URL. Its copy-to-clipboard button only appears on HTTPS (or `localhost`), because browsers only expose the Clipboard API in secure contexts.
 
 Plugins are configured through the Mirador config object:
 
@@ -69,12 +68,6 @@ Mirador.viewer({
   miradorDownloadPlugin: {
     restrictDownloadOnSizeDefinition: true,
   },
-  miradorSharePlugin: {
-    iiifInfoLink: 'https://iiif.io',
-    shareLink: {
-      enabled: true,
-    },
-  },
   window: {
     imageCropper: {
       enabled: true,
@@ -83,7 +76,7 @@ Mirador.viewer({
 }, window.miradorPlugins);
 ```
 
-See the [mirador-share-plugin](https://github.com/ProjectMirador/mirador-share-plugin#configuration) and [mirador-imagecropper](https://github.com/dbmdz/mirador-imagecropper#configuration) READMEs for all options. The share link defaults to the manifest URL; use `shareLink.manifestIdReplacePattern` to rewrite it to the node page.
+See the [mirador-imagecropper README](https://github.com/dbmdz/mirador-imagecropper#configuration) for all options.
 
 ### Updating Islandora after a release
 
@@ -114,7 +107,7 @@ mirador:
 
 `mirador-textoverlay` is included through the published 1.x package, which supports Mirador 4 and React 18/19.
 
-Mirador 4.3 requires MUI 9, so `@mui/material`, `@mui/system`, and `@mui/icons-material` are on 9.x. Every bundled plugin accepts MUI 9.
+Mirador 4.3 requires MUI 9, so `@mui/material` and `@mui/system` are on 9.x. Every bundled plugin accepts MUI 9.
 
 `mirador-imagecropper` is installed from the `islandora` branch of the [lehigh-university-libraries fork](https://github.com/lehigh-university-libraries/mirador-imagecropper/tree/islandora), pinned to a commit. That branch is upstream `main` plus two changes not yet released upstream, and it commits the built `dist/` so npm can install it from git:
 
