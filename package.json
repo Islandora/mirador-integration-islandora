@@ -16,12 +16,13 @@
   "dependencies": {
     "@emotion/react": "^11.10.6",
     "@emotion/styled": "^11.10.6",
-    "@mui/material": "^7.0.0",
-    "@mui/system": "^7.0.0",
+    "@mui/material": "^9.0.0",
+    "@mui/system": "^9.0.0",
     "@vitejs/plugin-react": "^6.0.1",
-    "mirador": "^4.2.6",
+    "mirador": "^4.3.0",
     "mirador-dl-plugin": "^1.0.0",
     "mirador-image-tools": "^1.0.0",
+    "mirador-imagecropper": "git+https://github.com/lehigh-university-libraries/mirador-imagecropper.git#cd39d0cde38e8c0d93d48cf4bd50b9ef6c96b509",
     "mirador-textoverlay": "^1.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -30,6 +31,6 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "playwright": "1.62.1"
+    "playwright": "1.66.0"
   }
 }

@@ -58,8 +58,9 @@ The build exposes `window.miradorPlugins` for the Drupal module to pass as the s
 - `mirador-image-tools`
 - `mirador-dl-plugin`
 - `mirador-textoverlay`
+- `mirador-imagecropper`: select a region of a page (single or book view) and copy or share its IIIF Image API URL. Its copy-to-clipboard button only appears on HTTPS (or `localhost`), because browsers only expose the Clipboard API in secure contexts.
 
-`mirador-dl-plugin` can be configured through the Mirador config object:
+Plugins are configured through the Mirador config object:
 
 ```js
 Mirador.viewer({
@@ -67,8 +68,15 @@ Mirador.viewer({
   miradorDownloadPlugin: {
     restrictDownloadOnSizeDefinition: true,
   },
+  window: {
+    imageCropper: {
+      enabled: true,
+    },
+  },
 }, window.miradorPlugins);
 ```
+
+See the [mirador-imagecropper README](https://github.com/dbmdz/mirador-imagecropper#configuration) for all options.
 
 ### Updating Islandora after a release
 
@@ -98,3 +106,12 @@ mirador:
 ### Mirador 4 plugin notes
 
 `mirador-textoverlay` is included through the published 1.x package, which supports Mirador 4 and React 18/19.
+
+Mirador 4.3 requires MUI 9, so `@mui/material` and `@mui/system` are on 9.x. Every bundled plugin accepts MUI 9.
+
+`mirador-imagecropper` is installed from the `islandora` branch of the [lehigh-university-libraries fork](https://github.com/lehigh-university-libraries/mirador-imagecropper/tree/islandora), pinned to a commit. That branch is upstream `main` plus two changes not yet released upstream, and it commits the built `dist/` so npm can install it from git:
+
+- [externalize-openseadragon](https://github.com/lehigh-university-libraries/mirador-imagecropper/tree/externalize-openseadragon): use Mirador's OpenSeadragon instead of bundling a second copy (~340 kB smaller)
+- [book-view-cropping](https://github.com/lehigh-university-libraries/mirador-imagecropper/tree/book-view-cropping): support cropping in book view, which paged content opens in
+
+Once both are released upstream, switch the dependency back to the npm package (`"mirador-imagecropper": "^1.x"`).
